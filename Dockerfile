@@ -18,7 +18,7 @@ USER 65532:65532
 EXPOSE 3080
 ENTRYPOINT ["/app"]
 
-FROM nginx:stable-alpine@sha256:901e593c95dc85f5a729f5765516321366ef4ac401821431d408897e95287d0a
+FROM nginx:stable-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
 RUN apk upgrade --no-cache && apk add --no-cache ca-certificates su-exec tini \
     && addgroup -S -g 65532 app \
     && adduser -S -D -H -u 65532 -G app app
