@@ -9,7 +9,7 @@ RUN npm ci && go generate ./...
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/app .
 
 # Standalone binary for CI, migration jobs and Kubernetes.
-FROM alpine:3@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS app
+FROM alpine:3@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS app
 RUN apk upgrade --no-cache && apk add --no-cache ca-certificates
 COPY --from=build /out/app /app
 # Keep config discovery away from the extensionless /app executable.
